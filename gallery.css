@@ -16,7 +16,7 @@
 }
 .page-hero-overlay {
   position: absolute; inset: 0;
-  background: radial-gradient(ellipse at 20% 60%, rgba(232,180,0,0.07) 0%, transparent 55%);
+  background: radial-gradient(ellipse at 20% 60%, rgba(232,180,0,0.06) 0%, transparent 55%);
 }
 .page-hero-content { position: relative; z-index: 2; }
 .page-hero-race-line {
@@ -33,7 +33,7 @@
 .breadcrumb { display: flex; align-items: center; gap: 8px; margin-bottom: 20px; font-size: 0.8rem; color: var(--gray); }
 .breadcrumb a { color: var(--gray); text-decoration: none; transition: color var(--transition); }
 .breadcrumb a:hover { color: var(--gold); }
-.bc-sep { color: rgba(255,255,255,0.2); }
+.bc-sep { color: rgba(232,180,0,0.25); }
 .page-title { font-family: 'Bebas Neue', sans-serif; font-size: clamp(3rem, 7vw, 5.5rem); letter-spacing: 0.03em; line-height: 1; margin-bottom: 16px; }
 .page-sub { font-size: 1.05rem; color: var(--gray); max-width: 520px; }
 .nav-active { color: var(--gold) !important; }
@@ -41,7 +41,7 @@
 /* ── FILTER BAR ──────────────────────── */
 .filter-bar {
   background: var(--dark2);
-  border-bottom: 1px solid rgba(255,255,255,0.06);
+  border-bottom: 1px solid rgba(232,180,0,0.08);
   position: sticky;
   top: 74px;
   z-index: 90;
@@ -62,13 +62,13 @@
   letter-spacing: 0.04em;
   color: var(--gray);
   background: transparent;
-  border: 1px solid rgba(255,255,255,0.08);
+  border: 1px solid rgba(232,180,0,0.12);
   cursor: pointer;
   white-space: nowrap;
   transition: all var(--transition);
   flex-shrink: 0;
 }
-.filter-pill:hover { color: var(--white); border-color: rgba(255,255,255,0.2); }
+.filter-pill:hover { color: var(--white); border-color: rgba(232,180,0,0.25); }
 .filter-pill.active {
   color: var(--black);
   background: var(--gold);
@@ -315,7 +315,7 @@
   overflow: hidden;
   transform: scale(0.95);
   transition: transform 0.25s ease;
-  border: 1px solid rgba(255,255,255,0.08);
+  border: 1px solid rgba(232,180,0,0.12);
 }
 .lightbox-overlay.open .lightbox-content { transform: scale(1); }
 .lightbox-img { width: 100%; line-height: 0; }
@@ -326,7 +326,7 @@
   justify-content: space-between;
   align-items: center;
   gap: 16px;
-  border-top: 1px solid rgba(255,255,255,0.06);
+  border-top: 1px solid rgba(232,180,0,0.08);
 }
 .lightbox-meta { display: flex; flex-direction: column; gap: 4px; }
 .lightbox-tag {
@@ -340,8 +340,8 @@
 .lightbox-close {
   width: 40px; height: 40px;
   border-radius: 50%;
-  background: rgba(255,255,255,0.06);
-  border: 1px solid rgba(255,255,255,0.1);
+  background: rgba(232,180,0,0.08);
+  border: 1px solid rgba(232,180,0,0.12);
   color: var(--white);
   font-size: 1.2rem;
   cursor: pointer;
