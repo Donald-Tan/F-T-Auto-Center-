@@ -99,9 +99,13 @@
 }
 .showcase-inner {
   width: 100%;
+  height: 100%;
   line-height: 0;
+  min-height: 380px;
 }
 .showcase-inner svg { width: 100%; height: auto; display: block; }
+.showcase-inner img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.4s ease; }
+.showcase-main:hover .showcase-inner img { transform: scale(1.03); }
 
 .showcase-side {
   display: flex;
@@ -115,8 +119,10 @@
   flex: 1;
   cursor: pointer;
 }
-.ss-inner { width: 100%; line-height: 0; }
+.ss-inner { width: 100%; height: 100%; line-height: 0; min-height: 180px; }
 .ss-inner svg { width: 100%; height: auto; display: block; }
+.ss-inner img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.4s ease; }
+.showcase-small:hover .ss-inner img { transform: scale(1.03); }
 
 /* Overlay labels */
 .showcase-label {
@@ -171,10 +177,15 @@
 
 .gi-inner {
   width: 100%;
+  height: 100%;
+  min-height: 260px;
   line-height: 0;
+  overflow: hidden;
 }
 .gi-inner svg { width: 100%; height: auto; display: block; transition: transform 0.4s ease; }
-.gallery-item:hover .gi-inner svg { transform: scale(1.03); }
+.gi-inner img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.4s ease; }
+.gallery-item:hover .gi-inner svg,
+.gallery-item:hover .gi-inner img { transform: scale(1.03); }
 
 /* Before/After split */
 .gi-split {
@@ -184,8 +195,11 @@
 .split-half {
   flex: 1;
   line-height: 0;
+  overflow: hidden;
+  min-height: 260px;
 }
 .split-half svg { width: 100%; height: auto; display: block; }
+.split-half img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .split-divider {
   position: absolute;
   top: 0; bottom: 0;

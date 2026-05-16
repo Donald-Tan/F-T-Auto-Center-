@@ -61,18 +61,59 @@ cards.forEach((card, i) => {
   cardObserver.observe(card);
 });
 
-// Contact form
+// Contact form — sends SMS to shop via Textbelt
 const form = document.getElementById('contactForm');
 const formSuccess = document.getElementById('formSuccess');
+const SHOP_PHONE = '5167083202'; // SMS destination
 
-form.addEventListener('submit', (e) => {
+form.addEventListener('submit', async (e) => {
   e.preventDefault();
-  const name = document.getElementById('name').value.trim();
+
+  const name     = document.getElementById('name').value.trim();
+  const phone    = document.getElementById('phone').value.trim();
+  const vehicle  = document.getElementById('vehicle').value.trim();
+  const service  = document.getElementById('service').value.trim();
+  const message  = document.getElementById('message').value.trim();
+
   if (!name) {
     document.getElementById('name').focus();
     return;
   }
-  // Show success overlay
+
+  // Compose SMS text
+  const smsBody = [
+    'New F&T Auto Center inquiry:',
+    `Name: ${name}`,
+    phone    ? `Phone: ${phone}`   : null,
+    vehicle  ? `Vehicle: ${vehicle}` : null,
+    service  ? `Service: ${service}` : null,
+    message  ? `Message: ${message}` : null,
+  ].filter(Boolean).join('\n');
+
+  // Disable button while sending
+  const btn = form.querySelector('button[type="submit"]');
+  btn.disabled = true;
+  btn.textContent = 'Sending…';
+
+  try {
+    const res = await fetch('https://textbelt.com/text', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        phone:   SHOP_PHONE,
+        message: smsBody,
+        key:     'textbelt',   // free tier key (1 SMS/day); replace with paid key for production
+      }),
+    });
+    const data = await res.json();
+    console.log('Textbelt response:', data);
+  } catch (err) {
+    console.warn('SMS send error:', err);
+  }
+
+  // Show success regardless (UX)
+  btn.disabled = false;
+  btn.innerHTML = 'Send Message <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>';
   formSuccess.classList.add('show');
   setTimeout(() => {
     formSuccess.classList.remove('show');

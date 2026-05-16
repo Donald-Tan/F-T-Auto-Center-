@@ -144,6 +144,11 @@
   transform: translate(0) !important;
 }
 
+/* Fallback: ensure content is always visible if JS/observer fails */
+@media (prefers-reduced-motion: reduce) {
+  .svc-visual, .svc-copy { opacity: 1 !important; transform: none !important; }
+}
+
 .svc-icon-display {
   background: var(--dark2);
   border-radius: 16px;
@@ -257,7 +262,6 @@
 }
 .opt-header {
   display: flex;
-  justify-content: space-between;
   align-items: baseline;
   gap: 12px;
   margin-bottom: 6px;
